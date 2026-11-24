@@ -1,0 +1,16 @@
+# Конфигурация с паролями и серверные настройки
+wp-config.php
+.htaccess
+
+# Загружаемые пользователями медиафайлы и кэш
+/wp-content/uploads/
+/wp-content/cache/
+/wp-content/upgrade/
+/wp-content/backup*/
+
+# Временные файлы, логи и дампы БД
+*.log
+*.sql
+*.zip
+.DS_Store
+Thumbs.db
