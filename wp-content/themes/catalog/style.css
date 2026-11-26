@@ -2,10 +2,182 @@
    1. Переменные проекта
    ========================================================================== */
 /* ==========================================================================
-   1. Преопределение переменных bootstrap
+   2. Преопределение переменных bootstrap
    ========================================================================== */
 :root {
   --bs-body-bg: #FAFAFA;
+  --bs-body-font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, sans-serif;
+  --bs-body-font-size: clamp(0.875rem, 1.07rem, 1rem);
+  --bs-body-font-weight: 400;
+  --bs-body-line-height: 1.6;
+}
+/* ==========================================================================
+   ШРИФТ, ТЕКСТ
+   ========================================================================== */
+.display-1,
+.display-2,
+.display-3,
+.display-4 {
+  font-size: clamp(2.5rem, 4.3rem, 3.5rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+h2,
+.h2 {
+  font-size: clamp(1.5rem, 2.25rem, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+h3,
+.h3 {
+  font-size: clamp(1rem, 1.3rem, 1.25rem);
+  font-weight: 500;
+  line-height: 1.35;
+}
+.text-caption {
+  font-size: clamp(0.6875rem, 0.8rem, 0.8125rem);
+  font-weight: 400;
+  line-height: 1.4;
+}
+.text-overline {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.product-price {
+  font-size: clamp(1.375rem, 1.75rem, 1.625rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+/* ==========================================================================
+   КНОПКИ
+   ========================================================================== */
+.btn {
+  --bs-btn-border-radius: 8px;
+  --bs-btn-padding-y: 9px;
+  --bs-btn-padding-x: 16px;
+  --bs-btn-font-size: 14px;
+  --bs-btn-line-height: 20px;
+}
+.btn-sm {
+  --bs-btn-padding-y: 5px;
+  --bs-btn-padding-x: 12px;
+  --bs-btn-font-size: 13px;
+  --bs-btn-line-height: 20px;
+  --bs-btn-border-radius: 8px;
+}
+.btn-lg {
+  --bs-btn-padding-y: 13px;
+  --bs-btn-padding-x: 24px;
+  --bs-btn-font-size: 15px;
+  --bs-btn-line-height: 20px;
+  --bs-btn-border-radius: 8px;
+}
+.btn-primary {
+  /* 1. Обычное состояние кнопки */
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #7BAE9F;
+  --bs-btn-border-color: #7BAE9F;
+  /* 2. При наведении */
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #699b8d;
+  --bs-btn-hover-border-color: #699b8d;
+  /* 3. При клике / удержании */
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: #699b8d;
+  --bs-btn-active-border-color: #699b8d;
+  /* 4. Тень вокруг кнопки при фокусе */
+  --bs-btn-focus-shadow-rgb: 123, 174, 159;
+  /* 5. Неактивная кнопка */
+  --bs-btn-disabled-color: #a7adaf;
+  --bs-btn-disabled-bg: #edefee;
+  --bs-btn-disabled-border-color: #edefee;
+}
+.btn-outline-secondary {
+  --bs-btn-color: #1e2022;
+  --bs-btn-border-color: #e9ebec;
+  --bs-btn-hover-color: #1e2022;
+  --bs-btn-hover-bg: #CFE5DD;
+  --bs-btn-hover-border-color: #d5d5d5;
+  --bs-btn-active-color: #1e2022;
+  --bs-btn-active-bg: #CFE5DD;
+  --bs-btn-active-border-color: #d5d5d5;
+  --bs-btn-focus-shadow-rgb: 233, 235, 236;
+}
+.btn-dark {
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: #1e2022;
+  --bs-btn-border-color: #1e2022;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #000000;
+  --bs-btn-hover-border-color: #000000;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: #000000;
+  --bs-btn-active-border-color: #000000;
+  --bs-btn-focus-shadow-rgb: 30, 32, 34;
+}
+.btn-soft {
+  --bs-btn-color: #4e7f72;
+  --bs-btn-bg: #eaf2ef;
+  --bs-btn-border-color: #eaf2ef;
+  --bs-btn-hover-color: #7a958c;
+  --bs-btn-hover-bg: #e0ede9;
+  --bs-btn-hover-border-color: #e0ede9;
+  --bs-btn-active-color: #7a958c;
+  --bs-btn-active-bg: #e0ede9;
+  --bs-btn-active-border-color: #e0ede9;
+  --bs-btn-focus-shadow-rgb: 234, 242, 239;
+}
+/* ==========================================================================
+   КАРТОЧКИ ТОВАРОВ
+   ========================================================================== */
+.card {
+  --bs-card-border-radius: 12px;
+  --bs-card-border-color: #E9EBEC;
+  --bs-card-bg: #ffffff;
+  --bs-card-spacer-y: 1rem;
+  --bs-card-spacer-x: 1rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #D5D9DC;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+}
+/* ==========================================================================
+   БЕЙДЖИ
+   ========================================================================== */
+.badge {
+  --bs-badge-padding-x: 10px;
+  --bs-badge-padding-y: 5px;
+  --bs-badge-font-size: 12px;
+  --bs-badge-font-weight: 600;
+  --bs-badge-border-radius: 8px;
+}
+.badge-sell {
+  background-color: #e8a598;
+  color: #fff;
+}
+.badge-soft-success {
+  background-color: #eaf2ef;
+  color: #4e7f72;
+}
+.badge-soft-secondary {
+  background-color: #fff;
+  color: #6c757d;
+  border-color: #e9ebec;
+}
+.badge-outline {
+  background-color: #f4f6f5;
+  color: #6c757d;
+}
+.badge-not-aviable {
+  background-color: #3f4042;
+  color: #ffffff;
 }
 header {
   background-color: white;

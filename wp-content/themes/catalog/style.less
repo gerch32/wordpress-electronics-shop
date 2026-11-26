@@ -2,12 +2,249 @@
    1. Переменные проекта
    ========================================================================== */
 @color-background: #FAFAFA;
+@color-card: #FFFFFF;
+@color-sale: #E8A598;
+@color-text-primery: #1E2022;
+@color-text-secondary: #6C757D;
+@color-footer: #1E2022;
 
 /* ==========================================================================
-   1. Преопределение переменных bootstrap
+   2. Преопределение переменных bootstrap
    ========================================================================== */
 :root {
-    --bs-body-bg: #FAFAFA
+    // цвет фона страницы
+    --bs-body-bg: #FAFAFA;
+    // шрифт
+    --bs-body-font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, sans-serif;
+    // плавная адаптация
+    --bs-body-font-size: clamp(0.875rem, 0.82rem + 0.25vw, 1rem);
+    --bs-body-font-weight: 400;
+    --bs-body-line-height: 1.6;
+}
+
+/* ==========================================================================
+   ШРИФТ, ТЕКСТ
+   ========================================================================== */
+
+// большие заголовки
+.display-1,
+.display-2,
+.display-3,
+.display-4 {
+    font-size: clamp(2.5rem, 1.8rem + 2.5vw, 3.5rem);
+    // 40px -> 56px
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+}
+
+// заголовки
+h2,
+.h2 {
+    font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+    // 24px -> 32px 
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+}
+
+// названия товаров
+h3,
+.h3 {
+    font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem);
+    // 16px -> 20px
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+// мелкие подписи и статусы
+.text-caption {
+    font-size: clamp(0.6875rem, 0.65rem + 0.15vw, 0.8125rem);
+    // 11px -> 13px 
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+// мелкие подписи и статусы
+.text-overline {
+    font-size: 0.6875rem;
+    // 11px
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+// Цены товаров
+.product-price {
+    font-size: clamp(1.375rem, 1.25rem + 0.5vw, 1.625rem);
+    // 22px -> 26px
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+
+/* ==========================================================================
+   КНОПКИ
+   ========================================================================== */
+// стандартная-medium кнопка
+.btn {
+    --bs-btn-border-radius: 8px;
+    --bs-btn-padding-y: 9px;
+    --bs-btn-padding-x: 16px;
+    --bs-btn-font-size: 14px;
+    --bs-btn-line-height: 20px;
+}
+
+// стандартная-medium кнопка
+.btn-sm {
+    --bs-btn-padding-y: 5px;
+    --bs-btn-padding-x: 12px;
+    --bs-btn-font-size: 13px;
+    --bs-btn-line-height: 20px;
+    --bs-btn-border-radius: 8px;
+}
+
+// стандартная-large кнопка
+.btn-lg {
+    --bs-btn-padding-y: 13px;
+    --bs-btn-padding-x: 24px;
+    --bs-btn-font-size: 15px;
+    --bs-btn-line-height: 20px;
+    --bs-btn-border-radius: 8px;
+}
+
+// основная кнопка
+.btn-primary {
+    /* 1. Обычное состояние кнопки */
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #7BAE9F;
+    --bs-btn-border-color: #7BAE9F;
+
+    /* 2. При наведении */
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: #699b8d;
+    --bs-btn-hover-border-color: #699b8d;
+
+    /* 3. При клике / удержании */
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: #699b8d;
+    --bs-btn-active-border-color: #699b8d;
+
+    /* 4. Тень вокруг кнопки при фокусе */
+    --bs-btn-focus-shadow-rgb: 123, 174, 159;
+
+    /* 5. Неактивная кнопка */
+    --bs-btn-disabled-color: #a7adaf;
+    --bs-btn-disabled-bg: #edefee;
+    --bs-btn-disabled-border-color: #edefee;
+}
+
+// кнопка с обводкой
+.btn-outline-secondary {
+    --bs-btn-color: #1e2022;
+    --bs-btn-border-color: #e9ebec;
+
+    --bs-btn-hover-color: #1e2022;
+    --bs-btn-hover-bg: #CFE5DD;
+    --bs-btn-hover-border-color: #d5d5d5;
+
+    --bs-btn-active-color: #1e2022;
+    --bs-btn-active-bg: #CFE5DD;
+    --bs-btn-active-border-color: #d5d5d5;
+
+    --bs-btn-focus-shadow-rgb: 233, 235, 236;
+}
+
+// кнопка черная
+.btn-dark {
+    --bs-btn-color: #ffffff;
+    --bs-btn-bg: #1e2022;
+    --bs-btn-border-color: #1e2022;
+
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: #000000;
+    --bs-btn-hover-border-color: #000000;
+
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: #000000;
+    --bs-btn-active-border-color: #000000;
+
+    --bs-btn-focus-shadow-rgb: 30, 32, 34;
+}
+
+// кнопка "мягкая"
+.btn-soft {
+    --bs-btn-color: #4e7f72;
+    --bs-btn-bg: #eaf2ef;
+    --bs-btn-border-color: #eaf2ef;
+
+    --bs-btn-hover-color: #7a958c;
+    --bs-btn-hover-bg: #e0ede9;
+    --bs-btn-hover-border-color: #e0ede9;
+
+    --bs-btn-active-color: #7a958c;
+    --bs-btn-active-bg: #e0ede9;
+    --bs-btn-active-border-color: #e0ede9;
+
+    --bs-btn-focus-shadow-rgb: 234, 242, 239;
+}
+
+/* ==========================================================================
+   КАРТОЧКИ ТОВАРОВ
+   ========================================================================== */
+// карточка товара обычно
+.card {
+    --bs-card-border-radius: 12px;
+    --bs-card-border-color: #E9EBEC;
+    --bs-card-bg: #ffffff;
+    --bs-card-spacer-y: 1rem;
+    --bs-card-spacer-x: 1rem;
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+// карточка товара при наведении
+.card:hover {
+    transform: translateY(-4px);
+    border-color: #D5D9DC;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+}
+
+/* ==========================================================================
+   БЕЙДЖИ
+   ========================================================================== */
+// бейджи
+.badge {
+    --bs-badge-padding-x: 10px;
+    --bs-badge-padding-y: 5px;
+    --bs-badge-font-size: 12px;
+    --bs-badge-font-weight: 600;
+    --bs-badge-border-radius: 8px;
+}
+
+.badge-sell {
+    background-color: #e8a598;
+    color: #fff;
+}
+
+.badge-soft-success {
+    background-color: #eaf2ef;
+    color: #4e7f72;
+}
+
+.badge-soft-secondary {
+    background-color: #fff;
+    color: #6c757d;
+    border-color: #e9ebec;
+}
+
+.badge-outline {
+    background-color: #f4f6f5;
+    color: #6c757d;
+}
+
+.badge-not-aviable {
+    background-color: #3f4042;
+    color: #ffffff;
 }
 
 header {
