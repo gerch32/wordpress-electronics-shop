@@ -179,6 +179,10 @@ h3,
   background-color: #3f4042;
   color: #ffffff;
 }
+.badge-new {
+  background-color: #feffff;
+  color: #688cb0;
+}
 header {
   background-color: white;
   height: 113px;
