@@ -7,6 +7,7 @@
 @color-text-primery: #1E2022;
 @color-text-secondary: #6C757D;
 @color-footer: #1E2022;
+@color-acent: #7BAE9F;
 
 /* ==========================================================================
    2. Преопределение переменных bootstrap
@@ -20,6 +21,16 @@
     --bs-body-font-size: clamp(0.875rem, 0.82rem + 0.25vw, 1rem);
     --bs-body-font-weight: 400;
     --bs-body-line-height: 1.6;
+}
+
+.text-muted:not(:hover) {
+    color: rgba(var(--bs-body-color-rgb), 0.65) !important;
+
+    svg,
+    svg * {
+        stroke: currentColor;
+        transition: color 0.15s ease-in-out;
+    }
 }
 
 /* ==========================================================================
@@ -95,7 +106,7 @@ h3,
     --bs-btn-line-height: 20px;
 }
 
-// стандартная-medium кнопка
+// стандартная-small кнопка
 .btn-sm {
     --bs-btn-padding-y: 5px;
     --bs-btn-padding-x: 12px;
@@ -189,6 +200,19 @@ h3,
     --bs-btn-focus-shadow-rgb: 234, 242, 239;
 }
 
+.dropdown-menu {
+    --bs-dropdown-min-width: 190px;
+    --bs-dropdown-padding-y: 6px;
+    --bs-dropdown-font-size: 13px;
+    --bs-dropdown-border-radius: 12px;
+    --bs-dropdown-link-color: @color-text-primery;
+    --bs-dropdown-link-hover-bg: #F4F6F5;
+    --bs-dropdown-link-hover-color: @color-text-primery;
+    --bs-dropdown-link-active-bg: #EAF2EF;
+    --bs-dropdown-link-active-color: #4E7F72;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
 /* ==========================================================================
    КАРТОЧКИ ТОВАРОВ
    ========================================================================== */
@@ -247,19 +271,118 @@ h3,
     color: #ffffff;
 }
 
-.badge-new {
+.badge-blue {
     background-color: #feffff;
     color: #688cb0;
 }
 
+/* ==========================================================================
+   ШАПКА
+   ========================================================================== */
+
 header {
-    background-color: white;
-    height: 113px;
+    background-color: @color-card;
     width: 100%;
+    border-bottom: 1px solid #E9EBEC;
+
+    .container {
+        max-width: 1200px;
+    }
 }
 
-.container {
-    height: 100%;
-    width: 85%;
-    border: 1px black solid;
+.header-topbar {
+    height: 36px;
+    border-bottom: 1px solid #F2F3F4;
+    font-size: 12px;
+    color: @color-text-secondary;
+
+    .topbar-phone {
+        color: @color-text-primery;
+        transition: color 0.2s ease;
+
+        &:hover {
+            color: @color-acent;
+        }
+    }
+
+    .topbar-city,
+    .topbar-link {
+        color: @color-text-secondary;
+        transition: color 0.2s ease;
+
+        &:hover {
+            color: @color-text-primery;
+        }
+    }
+
+    .topbar-city {
+        >span:last-child {
+            transition: transform 0.25s ease;
+        }
+
+        &[aria-expanded="true"]>span:last-child {
+            transform: rotate(180deg);
+        }
+    }
+}
+
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #7BAE9F;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.header-main {
+    height: 72px;
+}
+
+.custom-logo {
+    max-height: 36px;
+    width: auto;
+}
+
+.header-search {
+    height: 44px;
+    background-color: #F4F6F5;
+    border: 1px solid #E9EBEC;
+    border-radius: 12px;
+    padding: 4px 4px 4px 14px;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+
+    &:focus-within {
+        background-color: @color-card;
+        border-color: #7BAE9F;
+    }
+
+    .form-control {
+        height: 100%;
+        padding: 0 10px;
+        font-size: 14px;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+    }
+
+    .btn-search {
+        height: 34px;
+        padding: 0 16px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 500;
+    }
+}
+
+.user-avatar-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #EAF2EF;
+    color: #4E7F72;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
