@@ -228,12 +228,15 @@ header .container {
   color: #7BAE9F;
 }
 .header-topbar .topbar-city,
-.header-topbar .topbar-link {
+.header-topbar .topbar-link,
+.header-topbar .topbar-menu a {
   color: #6C757D;
+  text-decoration: none;
   transition: color 0.2s ease;
 }
 .header-topbar .topbar-city:hover,
-.header-topbar .topbar-link:hover {
+.header-topbar .topbar-link:hover,
+.header-topbar .topbar-menu a:hover {
   color: #1E2022;
 }
 .header-topbar .topbar-city > span:last-child {
