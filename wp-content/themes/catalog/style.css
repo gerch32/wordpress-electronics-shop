@@ -11,6 +11,9 @@
   --bs-body-font-weight: 400;
   --bs-body-line-height: 1.6;
 }
+.text-muted:not(:hover) {
+  color: rgba(var(--bs-body-color-rgb), 0.65) !important;
+}
 /* ==========================================================================
    ШРИФТ, ТЕКСТ
    ========================================================================== */
@@ -143,6 +146,15 @@ h3,
   --bs-dropdown-link-active-bg: #EAF2EF;
   --bs-dropdown-link-active-color: #4E7F72;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+.btn-header-action :hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(250 250 250 / var(--tw-bg-opacity, 1));
+}
+.btn-header-action svg,
+.btn-header-action svg * {
+  stroke: currentColor;
+  transition: color 0.15s ease-in-out;
 }
 /* ==========================================================================
    КАРТОЧКИ ТОВАРОВ

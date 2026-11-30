@@ -23,6 +23,10 @@
     --bs-body-line-height: 1.6;
 }
 
+.text-muted:not(:hover) {
+    color: rgba(var(--bs-body-color-rgb), 0.65) !important;
+}
+
 /* ==========================================================================
    ШРИФТ, ТЕКСТ
    ========================================================================== */
@@ -96,7 +100,7 @@ h3,
     --bs-btn-line-height: 20px;
 }
 
-// стандартная-medium кнопка
+// стандартная-small кнопка
 .btn-sm {
     --bs-btn-padding-y: 5px;
     --bs-btn-padding-x: 12px;
@@ -198,9 +202,23 @@ h3,
     --bs-dropdown-link-color: @color-text-primery;
     --bs-dropdown-link-hover-bg: #F4F6F5;
     --bs-dropdown-link-hover-color: @color-text-primery;
-    --bs-dropdown-link-active-bg: #EAF2EF; // Ваш мягкий мятный фон
-    --bs-dropdown-link-active-color: #4E7F72; // Ваш зелёный акцентный текст
+    --bs-dropdown-link-active-bg: #EAF2EF;
+    --bs-dropdown-link-active-color: #4E7F72;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.btn-header-action {
+    :hover {
+        --tw-bg-opacity: 1;
+        background-color: rgb(250 250 250 / var(--tw-bg-opacity, 1));
+    }
+
+    svg,
+    svg * {
+        stroke: currentColor;
+        transition: color 0.15s ease-in-out;
+    }
+
 }
 
 /* ==========================================================================
@@ -355,7 +373,6 @@ header {
         font-weight: 500;
     }
 }
-
 
 .user-avatar-circle {
     width: 36px;

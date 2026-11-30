@@ -88,7 +88,7 @@
                 </div>
 
 
-                <button type="button" class="btn btn-catalog d-inline-flex align-items-center gap-2 flex-shrink-0">
+                <button type="button" class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 flex-shrink-0">
                     <?php echo catalog_icon('volt-icon-grid'); ?>
                     <span>Каталог</span>
                     <?php echo catalog_icon('volt-icon-chevron-down'); ?>
@@ -107,15 +107,9 @@
 
 
                 <div class="header-action d-flex align-items-center gap-3 flex-shrink-0 ms-auto ms-md-0">
-                    <a class="position-relative text-dark text-decoration-none p-1 d-inline-flex" href="#">
-                        <?php echo catalog_icon('volt-icon-heart'); ?>
-                    </a>
-                    <a class="position-relative text-dark text-decoration-none p-1 d-inline-flex" href="#">
-                        <?php echo catalog_icon('volt-icon-compare'); ?>
-                    </a>
-                    <a class="position-relative text-dark text-decoration-none p-1 d-inline-flex" href="#">
-                        <?php echo catalog_icon('volt-icon-cart'); ?>
-                    </a>
+                    <button class="btn text-muted btn-header-action position-relative p-1 d-inline-flex"><?php echo catalog_icon('volt-icon-heart'); ?></button>
+                    <button class="btn text-muted btn-header-action position-relative p-1 d-inline-flex"><?php echo catalog_icon('volt-icon-compare'); ?></button>
+                    <button class="btn text-muted btn-header-action position-relative p-1 d-inline-flex"><?php echo catalog_icon('volt-icon-cart'); ?></button>
 
                     <span class="vr opacity-25 my-2"></span>
 
