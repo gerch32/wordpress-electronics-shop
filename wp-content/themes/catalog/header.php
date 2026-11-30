@@ -36,13 +36,13 @@
                     ?>
 
                     <div class="dropdown">
-                        <button class="topbar-city btn btn-link p-0 d-inline-flex align-items-center gap-1 text-decoration-none fw-medium border-0 shadow-none"
+                        <button class="text-muted topbar-city btn btn-link p-0 d-inline-flex align-items-center gap-1 text-decoration-none fw-medium border-0 shadow-none"
                             type="button"
                             data-bs-toggle="dropdown"
                             aria-expanded="false">
-                            <span class="text-muted d-inline-flex"><?php echo catalog_icon('volt-icon-pin'); ?></span>
+                            <span class="d-inline-flex"><?php echo catalog_icon('volt-icon-pin'); ?></span>
                             <span class="js-current-city"><?php echo esc_html($current_city); ?></span>
-                            <span class="text-muted d-inline-flex"><?php echo catalog_icon('volt-icon-chevron-down'); ?></span>
+                            <span class="d-inline-flex"><?php echo catalog_icon('volt-icon-chevron-down'); ?></span>
                         </button>
 
                         <ul class="dropdown-menu shadow-sm border-0 rounded-3 mt-2">
