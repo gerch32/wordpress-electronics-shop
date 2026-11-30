@@ -305,9 +305,12 @@ header {
         }
     }
 
+    // Добавили .topbar-menu a для ссылок из админки WordPress
     .topbar-city,
-    .topbar-link {
+    .topbar-link,
+    .topbar-menu a {
         color: @color-text-secondary;
+        text-decoration: none;
         transition: color 0.2s ease;
 
         &:hover {

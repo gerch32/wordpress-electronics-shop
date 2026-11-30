@@ -51,6 +51,11 @@ function catalog_theme_setup()
         'flex-height' => true,
         'flex-width' => true,
     ));
+
+    register_nav_menus(array(
+        'topbar_menu' => ('Магазины, помощь'),
+        'catalog_menu' => ('Выпадающее меню каталог')
+    ));
 }
 add_action('after_setup_theme', 'catalog_theme_setup');
 

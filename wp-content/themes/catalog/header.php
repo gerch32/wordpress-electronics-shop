@@ -66,10 +66,17 @@
 
                 <!-- Правая часть: ссылки и телефон -->
                 <div class="topbar-end d-flex align-items-center gap-3">
-                    <a href="#" class="topbar-link text-decoration-none d-none d-sm-inline">Магазины</a>
-                    <a href="#" class="topbar-link text-decoration-none d-none d-sm-inline">Помощь</a>
-
-                    <span class="vr opacity-25 d-none d-sm-inline"></span>
+                    <?php if (has_nav_menu('topbar_menu')) : ?>
+                        <?php
+                        wp_nav_menu(array(
+                            'theme_location' => 'topbar_menu',
+                            'container'      => false,
+                            'menu_class'     => 'topbar-menu list-unstyled d-none d-sm-flex align-items-center gap-3 m-0',
+                            'depth'          => 1,
+                        ));
+                        ?>
+                        <span class="vr opacity-25 d-none d-sm-inline"></span>
+                    <?php endif; ?>
 
                     <a href="tel:88005553535" class="topbar-phone d-inline-flex align-items-center gap-2 text-decoration-none fw-semibold">
                         <span class="text-muted d-inline-flex"><?php echo catalog_icon('volt-icon-phone'); ?></span>
@@ -80,7 +87,7 @@
             </div>
 
             <!-- нижняя -->
-            <div class="header-main d-flex align-items-center gap-3">
+            <div class="header-main d-flex align-items-center gap-3 position-relative">
 
 
                 <div class="header-logo flex-shrink-0">
