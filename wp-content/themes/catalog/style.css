@@ -326,3 +326,19 @@ header .container {
   align-items: center;
   justify-content: center;
 }
+/* ==========================================================================
+   ПОДВАЛ
+   ========================================================================== */
+footer {
+  background-color: #1E2022;
+  width: 100%;
+}
+footer .container {
+  max-width: 1200px;
+}
+footer .container .footer-up {
+  color: #6C757D;
+}
+footer .container .footer-buttom {
+  color: #6C757D;
+}
