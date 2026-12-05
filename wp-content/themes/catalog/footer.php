@@ -15,16 +15,26 @@
                 <p class="text-caption">TG VK YT</p>
             </div>
             <div class="col">
-                <p class="text-caption">КАТАЛОГ</p>
+                <p class="text-caption fw-semibold mb-3">КАТАЛОГ</p>
+                <?php if (has_nav_menu('catalog_footer')) : ?>
+                    <?php
+                    wp_nav_menu(array(
+                        'theme_location' => 'catalog_footer',
+                        'container'      => false,
+                        'menu_class'     => 'footer-menu list-unstyled d-flex flex-column gap-2 m-0',
+                        'depth'          => 1,
+                    ));
+                    ?>
+                <?php endif; ?>
             </div>
             <div class="col">
-                <p class="text-caption">ПОКУПАТЕЛЯМ</p>
+                <p class="text-caption fw-semibold mb-3">ПОКУПАТЕЛЯМ</p>
             </div>
             <div class="col">
-                <p class="text-caption">КОМПАНИЯ</p>
+                <p class="text-caption fw-semibold mb-3">КОМПАНИЯ</p>
             </div>
             <div class="col">
-                <p class="text-caption">КОНТАКТЫ</p>
+                <p class="text-caption fw-semibold mb-3">КОНТАКТЫ</p>
             </div>
         </div>
         <div class="footer-buttom d-flex justify-content-between bd-highlight mb-2 gap-4">
