@@ -14,10 +14,18 @@
                 <p class="text-caption my-2">Техника и электроника, которая делает повседневное проще. 16 лет на рынке, 84 магазина по России.</p>
                 <p class="text-caption">TG VK YT</p>
             </div>
-            <div class="col">2</div>
-            <div class="col">3</div>
-            <div class="col">4</div>
-            <div class="col">5</div>
+            <div class="col">
+                <p class="text-caption">КАТАЛОГ</p>
+            </div>
+            <div class="col">
+                <p class="text-caption">ПОКУПАТЕЛЯМ</p>
+            </div>
+            <div class="col">
+                <p class="text-caption">КОМПАНИЯ</p>
+            </div>
+            <div class="col">
+                <p class="text-caption">КОНТАКТЫ</p>
+            </div>
         </div>
         <div class="footer-buttom d-flex justify-content-between bd-highlight mb-2 gap-4">
             <div class="">1</div>
