@@ -18,7 +18,8 @@ function catalog_theme_setup()
 
     register_nav_menus(array(
         'topbar_menu' => ('Магазины, помощь'),
-        'catalog_menu' => ('Выпадающее меню каталог')
+        'catalog_menu' => ('Выпадающее меню каталог'),
+        'catalog_footer'=> ('Каталог в подвале')
     ));
 
     // поддержка woocommerce и галлереии товаров
@@ -104,3 +105,19 @@ function catalog_customize_cities($wp_customize)
     ));
 }
 add_action('customize_register', 'catalog_customize_cities');
+
+function catalog_customize_logo($wp_customize)
+{
+    // регистрация настройки второго логотипа
+    $wp_customize->add_setting('secondary_logo', array(
+        'sanitaze_callback' => 'esc_url_raw',
+    ));
+    // добавляем поле в админке для второго логотипа
+    $wp_customize->add_control(new WP_Customize_Image_Control($wp_customize, 'secondary_logo', array(
+        'label' => 'Логотип в подвале',
+        'section' => 'title_tagline',
+        'settings' => 'secondary_logo',
+        'priority' => 9,
+    )));
+}
+add_action('customize_register', 'catalog_customize_logo');
