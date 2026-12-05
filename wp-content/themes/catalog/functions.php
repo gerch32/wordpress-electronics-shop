@@ -4,6 +4,31 @@ if (!defined('ABSPATH')) {
     exit; // защита от прямого открытия файла
 }
 
+function catalog_theme_setup()
+{
+    add_theme_support('title-tag');
+    add_theme_support('post-thumbnails');
+
+    add_theme_support('custom-logo', array(
+        'height' => 40,
+        'width' => 160,
+        'flex-height' => true,
+        'flex-width' => true,
+    ));
+
+    register_nav_menus(array(
+        'topbar_menu' => ('Магазины, помощь'),
+        'catalog_menu' => ('Выпадающее меню каталог')
+    ));
+
+    // поддержка woocommerce и галлереии товаров
+    add_theme_support('woocommerce');
+    add_theme_support('wc-product-gallery-zoom');
+    add_theme_support('wc-product-gallery-lightbox');
+    add_theme_support('wc-product-gallery-slider');
+}
+add_action('after_setup_theme', 'catalog_theme_setup');
+
 // добавление бутстап стилей и собственных
 function catalog_assets_bootstrap()
 {
@@ -38,21 +63,6 @@ function catalog_assets_bootstrap()
     );
 }
 add_action('wp_enqueue_scripts', 'catalog_assets_bootstrap');
-
-// логотип
-function catalog_theme_setup()
-{
-    add_theme_support('title-tag');
-    add_theme_support('post-thumbnails');
-
-    add_theme_support('custom-logo', array(
-        'height' => 40,
-        'width' => 160,
-        'flex-height' => true,
-        'flex-width' => true,
-    ));
-}
-add_action('after_setup_theme', 'catalog_theme_setup');
 
 // Функция для быстрого вывода SVG-иконки из папки assets/icons/
 function catalog_icon($name, $class = '')

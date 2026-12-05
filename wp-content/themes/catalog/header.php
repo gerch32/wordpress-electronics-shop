@@ -64,12 +64,19 @@
                     </span>
                 </div>
 
-                <!-- Правая часть: ссылки и телефон -->
+                <!-- Правая часть ссылки и телефон -->
                 <div class="topbar-end d-flex align-items-center gap-3">
-                    <a href="#" class="topbar-link text-decoration-none d-none d-sm-inline">Магазины</a>
-                    <a href="#" class="topbar-link text-decoration-none d-none d-sm-inline">Помощь</a>
-
-                    <span class="vr opacity-25 d-none d-sm-inline"></span>
+                    <?php if (has_nav_menu('topbar_menu')) : ?>
+                        <?php
+                        wp_nav_menu(array(
+                            'theme_location' => 'topbar_menu',
+                            'container'      => false,
+                            'menu_class'     => 'topbar-menu list-unstyled d-none d-sm-flex align-items-center gap-3 m-0',
+                            'depth'          => 1,
+                        ));
+                        ?>
+                        <span class="vr opacity-25 d-none d-sm-inline"></span>
+                    <?php endif; ?>
 
                     <a href="tel:88005553535" class="topbar-phone d-inline-flex align-items-center gap-2 text-decoration-none fw-semibold">
                         <span class="text-muted d-inline-flex"><?php echo catalog_icon('volt-icon-phone'); ?></span>
@@ -80,7 +87,7 @@
             </div>
 
             <!-- нижняя -->
-            <div class="header-main d-flex align-items-center gap-3">
+            <div class="header-main d-flex align-items-center gap-3 position-relative">
 
 
                 <div class="header-logo flex-shrink-0">
@@ -88,12 +95,73 @@
                 </div>
 
 
-                <button type="button" class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 flex-shrink-0">
-                    <?php echo catalog_icon('volt-icon-grid'); ?>
-                    <span>Каталог</span>
-                    <?php echo catalog_icon('volt-icon-chevron-down'); ?>
-                </button>
+                <!-- обертка bootstrap -->
+                <div class="dropdown position-static flex-shrink-0">
 
+                    <!-- кнопка с data-bs-toggle="dropdown" -->
+                    <button type="button"
+                        class="btn btn-outline-secondary d-inline-flex align-items-center gap-2"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                        <?php echo catalog_icon('volt-icon-grid'); ?>
+                        <span>Каталог</span>
+                        <span class="catalog-chevron d-inline-flex"><?php echo catalog_icon('volt-icon-chevron-down'); ?></span>
+                    </button>
+
+                    <!-- Выпадающее окно с категориями woocommerce -->
+                    <div class="dropdown-menu catalog-megamenu w-100 border-0 p-4 mt-2">
+                        <div class="row g-3">
+                            <?php
+                            // Получаем категории товаров из WooCommerce
+                            $categories = get_terms(array(
+                                'taxonomy'   => 'product_cat',
+                                'hide_empty' => false,
+                                'parent'     => 0,
+                                'number'     => 6,
+                                'exclude'    => array(get_option('default_product_cat')),
+                            ));
+
+                            // присваиваем каждой категории иконку и конкретный цвет 
+                            $cat_styles = array(
+                                'smartphones' => array('icon' => 'volt-cat-phone',  'theme' => 'is-mint'),
+                                'laptops'     => array('icon' => 'volt-cat-laptop', 'theme' => 'is-blue'),
+                                'tv-audio'    => array('icon' => 'volt-cat-tv',     'theme' => 'is-coral'),
+                                'appliances'  => array('icon' => 'volt-cat-home',   'theme' => 'is-mint'),
+                                'components'  => array('icon' => 'volt-cat-chip',   'theme' => 'is-blue'),
+                                'smart-home'  => array('icon' => 'volt-icon-spark', 'theme' => 'is-coral'),
+                            );
+
+                            if (!empty($categories) && !is_wp_error($categories)) :
+                                foreach ($categories as $cat) :
+                                    // ищем иконку и цвет по ярлыку текущей категории (если не нашли — ставим запасную)
+                                    $style = isset($cat_styles[$cat->slug])
+                                        ? $cat_styles[$cat->slug]
+                                        : array('icon' => 'volt-icon-grid', 'theme' => 'is-mint');
+                            ?>
+                                    <div class="col-12 col-md-6">
+                                        <a href="<?php echo esc_url(get_term_link($cat)); ?>" class="catalog-cat-item d-flex align-items-center gap-3 p-2 rounded-3 text-decoration-none">
+                                            <span class="catalog-cat-icon <?php echo esc_attr($style['theme']); ?> flex-shrink-0">
+                                                <?php echo catalog_icon($style['icon']); ?>
+                                            </span>
+                                            <div>
+                                                <div class="catalog-cat-title fw-semibold"><?php echo esc_html($cat->name); ?></div>
+                                                <div class="catalog-cat-count text-muted"><?php echo (int) $cat->count; ?> товаров</div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                <?php
+                                endforeach;
+                            else :
+                                ?>
+                                <div class="col-12 text-muted small">
+                                    Категорий пока нет, давайте поищем в другом месте?
+                                </div>
+                            <?php endif; ?>
+                        </div>
+                    </div>
+
+
+                </div>
 
                 <form role="search" method="get" action="<?php echo esc_url(home_url('/')); ?>" class="header-search d-none d-md-flex align-items-center flex-grow-1">
                     <div class="search-box d-flex align-items-center flex-grow-1">
