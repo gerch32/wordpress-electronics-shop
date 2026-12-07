@@ -19,7 +19,9 @@ function catalog_theme_setup()
     register_nav_menus(array(
         'topbar_menu' => ('Магазины, помощь'),
         'catalog_menu' => ('Выпадающее меню каталог'),
-        'catalog_footer'=> ('Каталог в подвале')
+        'catalog_footer' => ('Каталог в подвале'),
+        'customers_footer' => ('Покупателям в подвале'),
+        'company_footer' => ('Компания в подвале')
     ));
 
     // поддержка woocommerce и галлереии товаров
@@ -72,7 +74,10 @@ function catalog_icon($name, $class = '')
 
     if (file_exists($path)) {
         $svg = file_get_contents($path);
-        // Если передан дополнительный CSS-класс — добавляем его в тег <svg>
+
+        // Автоматически переводим все цвета обводки и заливки (кроме none) в currentColor
+        $svg = preg_replace('/(stroke|fill)="(?!none)[^"]*"/i', '$1="currentColor"', $svg);
+
         if ($class) {
             $svg = str_replace('<svg', '<svg class="' . esc_attr($class) . '"', $svg);
         }
@@ -81,7 +86,11 @@ function catalog_icon($name, $class = '')
 
     return '';
 }
+/* ==========================================================================
+    ХУКИ ДЛЯ ДОБАВЛЕНИЯ ЭЛЕМЕНТОВ В АДМИНКУ И РЕДАКТИРОВАНИЯ ЭЛЕМЕНТОВ ШАПКА, ПОДВАЛ
+   ========================================================================== */
 
+// добавление выбора города
 function catalog_customize_cities($wp_customize)
 {
     // секция добавить город
@@ -106,6 +115,31 @@ function catalog_customize_cities($wp_customize)
 }
 add_action('customize_register', 'catalog_customize_cities');
 
+// добавление номера телефона в подвале и шапке
+function catalog_customize_phone($wp_customize)
+{
+    // секция
+    $wp_customize->add_section('catalog_phone_settings', array(
+        'title'    => 'Телефон в шапке, подвале',
+        'priority' => 30
+    ));
+
+    // номер телефона по умолчанию
+    $wp_customize->add_setting('catalog_phone_text', array(
+        'default'           => '8 800 555-35-35',
+        'sanitzie_callback' => 'sanitize_text_field',
+    ));
+
+    // добавляем поле в админку
+    $wp_customize->add_control('catalog_phone_text', array(
+        'label'   => 'Номер телефона в шапке и подвале',
+        'section' => 'catalog_phone_settings',
+        'type'    => 'phone',
+    ));
+}
+add_action('customize_register', 'catalog_customize_phone');
+
+// добавление логотипа в подвале
 function catalog_customize_logo($wp_customize)
 {
     // регистрация настройки второго логотипа
@@ -121,3 +155,61 @@ function catalog_customize_logo($wp_customize)
     )));
 }
 add_action('customize_register', 'catalog_customize_logo');
+
+// текст под номером телефона в подвале
+function catalog_customize_daily_callfree($wp_customize)
+{
+    $wp_customize->add_section('catalog_daily_callfree_settings', array(
+        'title'    => 'Текст под телефоном в подвале',
+        'priority' => 30
+    ));
+
+    $wp_customize->add_setting('catalog_daily_callfree_text', array(
+        'default'           => "Ежедневно с 8:00 до 23:00\nЗвонок бесплатный",
+        'sanitize_callback' => 'sanitize_text_field'
+    ));
+
+    $wp_customize->add_control('catalog_daily_callfree_text', array(
+        'label'   => 'Текст под телефоном в подвале',
+        'section' => 'catalog_daily_callfree_settings',
+        'type'    => 'text'
+    ));
+}
+add_action('customize_register', 'catalog_customize_daily_callfree');
+
+// email в подвале
+function catalog_customize_email_footer($wp_customize)
+{
+    $wp_customize->add_section('catalog_email_footer_settings', array(
+        'title'    => 'Почта в подвале',
+        'priority' => 30
+    ));
+
+    $wp_customize->add_setting('catalog_email_footer_text', array(
+        'default' => 'help@volt.store',
+        'sanitaze_callback' => 'sanitaze_text_field'
+    ));
+
+    $wp_customize->add_control('catalog_email_footer_text', array(
+        'label' => 'Почта в подвале',
+        'section' => 'catalog_email_footer_settings',
+        'type' => 'text'
+    ));
+
+
+
+    $wp_customize->add_section('catalog_adress_footer_settings', array(
+        'title'    => 'Адрес в подвале',
+        'priority' => 30
+    ));
+    $wp_customize->add_setting('catalog_adress_footer_text', array(
+        'default' => 'Калининград, ул. Александра Невского 14',
+        'sanitaze_callback' => 'sanitaze_text_field'
+    ));
+    $wp_customize->add_control('catalog_adress_footer_text', array(
+        'label' => 'Адрес в подвале',
+        'section' => 'catalog_adress_footer_settings',
+        'type' => 'text'
+    ));
+}
+add_action('customize_register', 'catalog_customize_email_footer');

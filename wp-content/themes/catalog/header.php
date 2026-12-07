@@ -78,10 +78,14 @@
                         <span class="vr opacity-25 d-none d-sm-inline"></span>
                     <?php endif; ?>
 
-                    <a href="tel:88005553535" class="topbar-phone d-inline-flex align-items-center gap-2 text-decoration-none fw-semibold">
-                        <span class="text-muted d-inline-flex"><?php echo catalog_icon('volt-icon-phone'); ?></span>
-                        <span>8 800 555-35-35</span>
-                    </a>
+                    <?php
+                    $header_phone = get_theme_mod('catalog_phone_text', '8 800 555-35-35');
+                    if ($header_phone) : ?>
+                        <a href="<?php echo esc_html($header_phone) ?>" class="topbar-phone d-inline-flex align-items-center gap-2 text-decoration-none fw-semibold">
+                            <span class="text-muted d-inline-flex"><?php echo catalog_icon('volt-icon-phone'); ?></span>
+                            <span><?php echo esc_html($header_phone) ?></span>
+                        </a>
+                    <?php endif ?>
                 </div>
 
             </div>

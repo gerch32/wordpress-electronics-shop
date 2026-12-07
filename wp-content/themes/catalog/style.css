@@ -30,6 +30,7 @@
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.15;
+  text-decoration: none;
 }
 h2,
 .h2 {
@@ -37,35 +38,48 @@ h2,
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.25;
+  text-decoration: none;
 }
 h3,
 .h3 {
   font-size: clamp(1rem, 1.3rem, 1.25rem);
   font-weight: 500;
   line-height: 1.35;
+  text-decoration: none;
 }
 .text-body {
   font-size: clamp(0.875rem, 1.07rem, 1rem);
   font-weight: 400;
   line-height: 1.6;
   color: #6C757D;
+  text-decoration: none;
+}
+.text-body-white {
+  font-size: clamp(0.875rem, 1.07rem, 1rem);
+  font-weight: 400;
+  line-height: 1.6;
+  color: white;
+  text-decoration: none;
 }
 .text-caption {
   font-size: clamp(0.6875rem, 0.8rem, 0.8125rem);
   font-weight: 400;
   line-height: 1.4;
+  text-decoration: none;
 }
 .text-overline {
   font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  text-decoration: none;
 }
 .product-price {
   font-size: clamp(1.375rem, 1.75rem, 1.625rem);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
+  text-decoration: none;
 }
 /* ==========================================================================
    КНОПКИ
@@ -345,15 +359,47 @@ footer .container {
 footer .container .footer-up {
   color: #6C757D;
 }
-footer .container .footer-buttom {
-  color: #6C757D;
+footer .container .footer-up .footer-desc {
+  max-width: 270px;
+  line-height: 1.6;
 }
-.footer-menu a {
+footer .container .footer-up .footer-social-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #9CA3AF;
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+footer .container .footer-up .footer-social-btn:hover {
+  border-color: #7BAE9F;
+  color: #FFFFFF;
+  background-color: rgba(123, 174, 159, 0.12);
+}
+footer .container .footer-up .footer-menu a {
   color: #9CA3AF;
   text-decoration: none;
   font-size: 14px;
   transition: color 0.2s ease;
 }
-.footer-menu a:hover {
+footer .container .footer-up .footer-menu a:hover {
   color: #FFFFFF;
+}
+footer .container .footer-up .footer-menu .footer-phone {
+  color: #FFFFFF;
+  font-size: 18px;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+footer .container .footer-up .footer-menu .footer-phone:hover {
+  color: #7BAE9F;
+}
+footer .container .footer-buttom {
+  color: #6C757D;
 }
