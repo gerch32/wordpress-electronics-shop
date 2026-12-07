@@ -47,6 +47,7 @@
     font-weight: 600;
     letter-spacing: -0.03em;
     line-height: 1.15;
+    text-decoration: none;
 }
 
 // заголовки
@@ -57,6 +58,7 @@ h2,
     font-weight: 600;
     letter-spacing: -0.02em;
     line-height: 1.25;
+    text-decoration: none;
 }
 
 // названия товаров
@@ -66,15 +68,27 @@ h3,
     // 16px -> 20px
     font-weight: 500;
     line-height: 1.35;
+    text-decoration: none;
 }
 
-// текс стандартный
+// текст стандартный
 .text-body {
     font-size: clamp(0.875rem, 0.82rem + 0.25vw, 1rem);
     // 14px -> 16px
     font-weight: 400;
     line-height: 1.6;
     color: @color-text-secondary;
+    text-decoration: none;
+}
+
+// текст стандартный белый
+.text-body-white {
+    font-size: clamp(0.875rem, 0.82rem + 0.25vw, 1rem);
+    // 14px -> 16px
+    font-weight: 400;
+    line-height: 1.6;
+    color: white;
+    text-decoration: none;
 }
 
 // мелкие подписи и статусы
@@ -83,6 +97,7 @@ h3,
     // 11px -> 13px 
     font-weight: 400;
     line-height: 1.4;
+    text-decoration: none;
 }
 
 // мелкие подписи и статусы
@@ -92,6 +107,7 @@ h3,
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
+    text-decoration: none;
 }
 
 // Цены товаров
@@ -101,6 +117,7 @@ h3,
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     line-height: 1.2;
+    text-decoration: none;
 }
 
 /* ==========================================================================
@@ -448,21 +465,64 @@ footer {
 
         .footer-up {
             color: @color-text-secondary;
+
+            // Ограничиваем ширину описания под логотипом (как на макете)
+            .footer-desc {
+                max-width: 270px;
+                line-height: 1.6;
+            }
+
+            // Круглые кнопки соцсетей (TG, VK, YT)
+            .footer-social-btn {
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                border: 1px solid rgba(255, 255, 255, 0.15);
+                color: #9CA3AF;
+                font-size: 11px;
+                font-weight: 600;
+                text-decoration: none;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+
+                &:hover {
+                    border-color: @color-acent;
+                    color: #FFFFFF;
+                    background-color: rgba(123, 174, 159, 0.12);
+                }
+            }
+
+            // Ссылки в колонках меню подвала
+            .footer-menu {
+                a {
+                    color: #9CA3AF;
+                    text-decoration: none;
+                    font-size: 14px;
+                    transition: color 0.2s ease;
+
+                    &:hover {
+                        color: #FFFFFF;
+                    }
+                }
+
+                // Крупный белый телефон (вложен внутрь .footer-menu, чтобы перебить серый цвет ссылок)
+                .footer-phone {
+                    color: #FFFFFF;
+                    font-size: 18px;
+                    font-weight: 600;
+                    transition: color 0.2s ease;
+
+                    &:hover {
+                        color: @color-acent;
+                    }
+                }
+            }
         }
 
         .footer-buttom {
             color: @color-text-secondary;
         }
-    }
-}
-
-.footer-menu a {
-    color: #9CA3AF;
-    text-decoration: none;
-    font-size: 14px;
-    transition: color 0.2s ease;
-
-    &:hover {
-        color: #FFFFFF;
     }
 }
