@@ -11,7 +11,7 @@
     <?php wp_head(); ?>
 </head>
 
-<body>
+<body <?php body_class('d-flex flex-column min-vh-100'); ?>>
 
     <header class="bg-white sticky-top">
         <div class="container">
@@ -60,7 +60,11 @@
 
                     <span class="d-none d-md-inline-flex align-items-center gap-2 text-muted">
                         <span class="status-dot"></span>
-                        <span>Доставка сегодня · бесплатно от 3 000 ₽</span>
+                        <?php
+                        $delivery_header = get_theme_mod('catalog_header_delivery_text', 'Доставка сегодня · бесплатно от 3 000 ₽');
+                        if ($delivery_header) : ?>
+                            <span><?php echo esc_html($delivery_header) ?></span>
+                        <?php endif ?>
                     </span>
                 </div>
 
@@ -79,10 +83,10 @@
                     <?php endif; ?>
 
                     <?php
-                    $header_phone = get_theme_mod('catalog_phone_text', '8 800 555-35-35');
+                    $header_phone = get_theme_mod('catalog_header_phone_text', '8 800 555-35-35');
                     if ($header_phone) : ?>
-                        <a href="<?php echo esc_html($header_phone) ?>" class="topbar-phone d-inline-flex align-items-center gap-2 text-decoration-none fw-semibold">
-                            <span class="text-muted d-inline-flex"><?php echo catalog_icon('volt-icon-phone'); ?></span>
+                        <a href="tel:<?php echo esc_attr(preg_replace('/[^0-9+]/', '', $header_phone)); ?>" class="topbar-phone d-inline-flex align-items-center gap-2 text-decoration-none fw-semibold">
+                            <span class="d-inline-flex"><?php echo catalog_icon('volt-icon-phone'); ?></span>
                             <span><?php echo esc_html($header_phone) ?></span>
                         </a>
                     <?php endif ?>

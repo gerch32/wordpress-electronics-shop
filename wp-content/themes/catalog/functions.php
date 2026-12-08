@@ -32,7 +32,7 @@ function catalog_theme_setup()
 }
 add_action('after_setup_theme', 'catalog_theme_setup');
 
-// добавление бутстап стилей и собственных
+// добавление бутсртап стилей и собственных
 function catalog_assets_bootstrap()
 {
     // бутстарап стили
@@ -115,33 +115,46 @@ function catalog_customize_cities($wp_customize)
 }
 add_action('customize_register', 'catalog_customize_cities');
 
-// добавление номера телефона в подвале и шапке
-function catalog_customize_phone($wp_customize)
+// ШАПКА
+function catalog_customize_header($wp_customize)
 {
-    // секция
-    $wp_customize->add_section('catalog_phone_settings', array(
-        'title'    => 'Телефон в шапке, подвале',
+    $wp_customize->add_section('catalog_header_settings', array(
+        'title'    => 'Текст в шапке',
         'priority' => 30
     ));
 
-    // номер телефона по умолчанию
-    $wp_customize->add_setting('catalog_phone_text', array(
+
+    // номер телефона
+    $wp_customize->add_setting('catalog_header_phone_text', array(
         'default'           => '8 800 555-35-35',
         'sanitzie_callback' => 'sanitize_text_field',
     ));
-
     // добавляем поле в админку
-    $wp_customize->add_control('catalog_phone_text', array(
+    $wp_customize->add_control('catalog_header_phone_text', array(
         'label'   => 'Номер телефона в шапке и подвале',
-        'section' => 'catalog_phone_settings',
+        'section' => 'catalog_header_settings',
         'type'    => 'phone',
     ));
-}
-add_action('customize_register', 'catalog_customize_phone');
 
-// добавление логотипа в подвале
-function catalog_customize_logo($wp_customize)
+
+    // доставка
+    $wp_customize->add_setting('catalog_header_delivery_text', array(
+        'default' => 'Доставка сегодня · бесплатно от 3 000 ₽',
+        'sanitize_callback' => 'sanitize_text_field'
+    ));
+
+    $wp_customize->add_control('catalog_header_delivery_text', array(
+        'label' => 'Текст про доставку',
+        'section' => 'catalog_header_settings',
+        'type' => 'text'
+    ));
+}
+add_action('customize_register', 'catalog_customize_header');
+
+// ПОДВАЛ
+function catalog_customize_footer($wp_customize)
 {
+    // ЛОГОТИП
     // регистрация настройки второго логотипа
     $wp_customize->add_setting('secondary_logo', array(
         'sanitaze_callback' => 'esc_url_raw',
@@ -153,63 +166,106 @@ function catalog_customize_logo($wp_customize)
         'settings' => 'secondary_logo',
         'priority' => 9,
     )));
-}
-add_action('customize_register', 'catalog_customize_logo');
 
-// текст под номером телефона в подвале
-function catalog_customize_daily_callfree($wp_customize)
-{
-    $wp_customize->add_section('catalog_daily_callfree_settings', array(
-        'title'    => 'Текст под телефоном в подвале',
+
+
+    // ПОДВАЛ ТЕКСТ, ССЫЛКИ
+    $wp_customize->add_section('catalog_footer_settings', array(
+        'title'    => 'Текст, ссылки в подвале',
         'priority' => 30
     ));
 
-    $wp_customize->add_setting('catalog_daily_callfree_text', array(
-        'default'           => "Ежедневно с 8:00 до 23:00\nЗвонок бесплатный",
-        'sanitize_callback' => 'sanitize_text_field'
-    ));
 
-    $wp_customize->add_control('catalog_daily_callfree_text', array(
-        'label'   => 'Текст под телефоном в подвале',
-        'section' => 'catalog_daily_callfree_settings',
+    // текст под логотипом
+    $wp_customize->add_setting('catalog_under_logo_text', array(
+        'default'           => "Техника и электроника, которая делает\nповседневное проще. 16 лет на рынке, 84\nмагазина по России. ",
+        'sanitize_callback' => 'sanitize_text_field',
+    ));
+    $wp_customize->add_control('catalog_under_logo_text', array(
+        'label'   => 'Текст под логотипом в подвале',
+        'section' => 'catalog_footer_settings',
         'type'    => 'text'
     ));
-}
-add_action('customize_register', 'catalog_customize_daily_callfree');
 
-// email в подвале
-function catalog_customize_email_footer($wp_customize)
-{
-    $wp_customize->add_section('catalog_email_footer_settings', array(
-        'title'    => 'Почта в подвале',
-        'priority' => 30
+
+    // ссылки, текст у соц сетей
+    // tg
+    $wp_customize->add_setting('catalog_footer_tg', array(
+        'default' => 'https://t.me',
+        'sanitize_callback' => 'sanitize_text_field'
     ));
-
-    $wp_customize->add_setting('catalog_email_footer_text', array(
-        'default' => 'help@volt.store',
-        'sanitaze_callback' => 'sanitaze_text_field'
+    $wp_customize->add_control('catalog_footer_tg', array(
+        'label' => 'Ссылка на tg',
+        'section' => 'catalog_footer_settings',
+        'type' => 'text'
     ));
-
-    $wp_customize->add_control('catalog_email_footer_text', array(
-        'label' => 'Почта в подвале',
-        'section' => 'catalog_email_footer_settings',
+    // vk
+    $wp_customize->add_setting('catalog_footer_vk', array(
+        'default' => 'https://vk.com',
+        'sanitize_callback' => 'sanitize_text_field'
+    ));
+    $wp_customize->add_control('catalog_footer_vk', array(
+        'label' => 'Ссылка на vk',
+        'section' => 'catalog_footer_settings',
+        'type' => 'text'
+    ));
+    // yt
+    $wp_customize->add_setting('catalog_footer_yt', array(
+        'default' => 'https://youtube.com',
+        'sanitize_callback' => 'sanitize_text_field'
+    ));
+    $wp_customize->add_control('catalog_footer_yt', array(
+        'label' => 'Ссылка на yt',
+        'section' => 'catalog_footer_settings',
         'type' => 'text'
     ));
 
 
-
-    $wp_customize->add_section('catalog_adress_footer_settings', array(
-        'title'    => 'Адрес в подвале',
-        'priority' => 30
+    // график работы, звонок
+    $wp_customize->add_setting('catalog_daily_callfree_text', array(
+        'default'           => "Ежедневно с 8:00 до 23:00\nЗвонок бесплатный",
+        'sanitize_callback' => 'sanitize_text_field'
     ));
+    $wp_customize->add_control('catalog_daily_callfree_text', array(
+        'label'   => 'Текст под телефоном в подвале',
+        'section' => 'catalog_footer_settings',
+        'type'    => 'text'
+    ));
+
+
+    // email
+    $wp_customize->add_setting('catalog_email_footer_text', array(
+        'default' => 'help@volt.store',
+        'sanitaze_callback' => 'sanitaze_text_field'
+    ));
+    $wp_customize->add_control('catalog_email_footer_text', array(
+        'label' => 'Почта в подвале',
+        'section' => 'catalog_footer_settings',
+        'type' => 'text'
+    ));
+
+
+    // адрес
     $wp_customize->add_setting('catalog_adress_footer_text', array(
         'default' => 'Калининград, ул. Александра Невского 14',
         'sanitaze_callback' => 'sanitaze_text_field'
     ));
     $wp_customize->add_control('catalog_adress_footer_text', array(
         'label' => 'Адрес в подвале',
-        'section' => 'catalog_adress_footer_settings',
+        'section' => 'catalog_footer_settings',
+        'type' => 'text'
+    ));
+
+
+    // копирайт
+    $wp_customize->add_setting('catalog_footer_copyright', array(
+        'default' => '© 2026 «ВОЛЬТ».',
+        'sanitize_callback' => 'sanitize_text_field'
+    ));
+    $wp_customize->add_control('catalog_footer_copyright', array(
+        'label' => 'Текст копирайта',
+        'section' => 'catalog_footer_settings',
         'type' => 'text'
     ));
 }
-add_action('customize_register', 'catalog_customize_email_footer');
+add_action('customize_register', 'catalog_customize_footer');
