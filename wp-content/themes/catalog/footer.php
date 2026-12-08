@@ -1,6 +1,6 @@
-<footer class="mt-5">
+<footer class="mt-auto">
     <div class="container py-5">
-        <div class="footer-up row gy-4 pb-5 border-bottom">
+        <div class="footer-up row gy-4 pb-5">
             <div class="col-12 col-lg-3">
                 <div class="header-logo flex-shrink-0 mb-3">
                     <?php
@@ -13,13 +13,29 @@
                 </div>
 
                 <p class="footer-desc text-caption mb-4">
-                    Техника и электроника, которая делает повседневное проще. 16 лет на рынке, 84 магазина по России.
+                    <?php
+                    $text_under_logo = get_theme_mod('catalog_under_logo_text', "Техника и электроника, которая делает\nповседневное проще. 16 лет на рынке, 84\nмагазина по России. ");
+                    if ($text_under_logo) : ?>
+                        <?php echo esc_html($text_under_logo); ?>
+                    <?php endif ?>
                 </p>
 
                 <div class="d-flex align-items-center gap-2">
-                    <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="footer-social-btn">TG</a>
-                    <a href="https://vk.com" target="_blank" rel="noopener noreferrer" class="footer-social-btn">VK</a>
-                    <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="footer-social-btn">YT</a>
+                    <?php
+                    $text_tg = get_theme_mod('catalog_footer_tg', 'https://t.me');
+                    if ($text_tg) : ?>
+                        <a href="<?php echo esc_html($text_tg) ?>" target="_blank" rel="noopener noreferrer" class="footer-social-btn">TG</a>
+                    <?php endif ?>
+                    <?php
+                    $text_vk = get_theme_mod('catalog_footer_vk', 'https://vk.com');
+                    if ($text_vk) : ?>
+                        <a href="<?php echo esc_html($text_vk) ?>" target="_blank" rel="noopener noreferrer" class="footer-social-btn">VK</a>
+                    <?php endif ?>
+                    <?php
+                    $text_yt = get_theme_mod('catalog_footer_yt', 'https://youtube.com');
+                    if ($text_yt) : ?>
+                        <a href="<?php echo esc_html($text_yt) ?>" target="_blank" rel="noopener noreferrer" class="footer-social-btn">YT</a>
+                    <?php endif ?>
                 </div>
             </div>
 
@@ -64,7 +80,7 @@
             </div>
             <div class="col-12 col-md-6 col-lg-3 footer-menu">
                 <p class="text-overline mb-3">КОНТАКТЫ</p>
-                <ul class="list-unstyled d-flex flex-column gap-3 m-0">
+                <ul class="list-unstyled d-flex flex-column gap-2 m-0">
 
                     <!-- Телефон -->
                     <li class="menu-item">
@@ -114,9 +130,12 @@
             </div>
 
         </div>
-        <div class="footer-buttom d-flex justify-content-between bd-highlight mb-2 gap-4">
-            <div class="">1</div>
-            <div class="">2</div>
+        <div class="footer-buttom d-flex align-items-center pt-4">
+            <?php
+            $copyright_footer = get_theme_mod('catalog_footer_copyright', '© 2026 «ВОЛЬТ».');
+            if ($copyright_footer) : ?>
+                <p class="text-caption m-0"><?php echo esc_html($copyright_footer); ?></p>
+            <?php endif; ?>
         </div>
     </div>
 </footer>

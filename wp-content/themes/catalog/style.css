@@ -358,6 +358,7 @@ footer .container {
 }
 footer .container .footer-up {
   color: #6C757D;
+  border-bottom: #343638 1px solid;
 }
 footer .container .footer-up .footer-desc {
   max-width: 270px;
