@@ -4,6 +4,7 @@
 # Разрешаем только нужные файлы в корне
 !/.gitignore
 !/readme.md
+!/VOLT-prototype.zip
 
 # Разрешаем вход в папки до нашей темы, но игнорируем остальное содержимое wp-content и themes
 !/wp-content/
