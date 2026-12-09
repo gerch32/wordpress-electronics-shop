@@ -1,16 +1,19 @@
-# Конфигурация с паролями и серверные настройки
-wp-config.php
-.htaccess
+# Игнорируем всё в корне проекта
+/*
 
-# Загружаемые пользователями медиафайлы и кэш
-/wp-content/uploads/
-/wp-content/cache/
-/wp-content/upgrade/
-/wp-content/backup*/
+# Разрешаем только нужные файлы в корне
+!/.gitignore
+!/readme.md
 
-# Временные файлы, логи и дампы БД
-*.log
-*.sql
-*.zip
+# Разрешаем вход в папки до нашей темы, но игнорируем остальное содержимое wp-content и themes
+!/wp-content/
+/wp-content/*
+!/wp-content/themes/
+/wp-content/themes/*
+!/wp-content/themes/catalog/
+
+# Системный мусор внутри самой темы
 .DS_Store
 Thumbs.db
+*.log
+git 
