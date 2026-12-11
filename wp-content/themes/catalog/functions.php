@@ -86,6 +86,22 @@ function catalog_icon($name, $class = '')
 
     return '';
 }
+// вывод svg слайдов
+function catalog_slid($name, $class = '')
+{
+    $path = get_template_directory() . '/assets/sliders/' . $name . '.svg';
+
+    if (file_exists($path)) {
+        $svg = file_get_contents($path);
+
+        if ($class) {
+            $svg = str_replace('<svg', '<svg class="' . esc_attr($class) . '"', $svg);
+        }
+        return $svg;
+    }
+
+    return '';
+}
 /* ==========================================================================
     ХУКИ ДЛЯ ДОБАВЛЕНИЯ ЭЛЕМЕНТОВ В АДМИНКУ И РЕДАКТИРОВАНИЯ ЭЛЕМЕНТОВ ШАПКА, ПОДВАЛ
    ========================================================================== */
