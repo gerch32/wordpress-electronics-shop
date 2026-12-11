@@ -409,3 +409,9 @@ footer .container .footer-up .footer-menu .footer-phone:hover {
 footer .container .footer-buttom {
   color: #6C757D;
 }
+/* ==========================================================================
+   СЛАЙДЕР
+   ========================================================================== */
+carousel-main carousel-inner-main carousel-item-1 {
+  background-color: linear-gradient(115deg, #eaf2ef 0%, #f4f9f7 52%, #e1efea 100%);
+}
